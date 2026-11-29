@@ -248,6 +248,10 @@ export const strings = {
         linkedin_aria: "My LinkedIn Profile",
         x: "https://x.com/exoad_",
         x_aria: "My X Profile",
+        tangled: "https://tangled.org/exoad.net",
+        tangled_aria: "My Tangled Profile",
+        codeberg: "https://codeberg.org/exoad",
+        codeberg_aria: "My Codeberg Profile",
     },
     footer: {
         legals: "© 2026 Jiaming Meng",
