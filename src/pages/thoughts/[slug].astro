@@ -1,0 +1,27 @@
+---
+import ThoughtsShell from "../../components/ThoughtsShell.astro";
+import { thoughts } from "../../lib/thoughts";
+export function getStaticPaths() {
+    return thoughts.map((t, i) => ({
+        params: { slug: t.slug },
+        props: { t, newer: thoughts[i - 1], older: thoughts[i + 1] },
+    }));
+}
+const { t, newer, older } = Astro.props;
+---
+<ThoughtsShell title={`${t.meta.title} | exoad`} description={t.meta.summary ?? t.meta.title}>
+    <div class="th-meta">
+        <a href="/thoughts" class="th-label th-up">← Thoughts</a>
+        <h1 class="th-h">{t.meta.title}</h1>
+        <span class="th-count">{t.meta.date}</span>
+    </div>
+    <main id="main" class="th-note">
+        <div class="th-body"><t.Content /></div>
+        {(newer || older) && (
+            <nav class="th-next" aria-label="other notes">
+                {newer && <a class="th-n" href={`/thoughts/${newer.slug}`}>← {newer.meta.title}</a>}
+                {older && <a class="th-o" href={`/thoughts/${older.slug}`}>{older.meta.title} →</a>}
+            </nav>
+        )}
+    </main>
+</ThoughtsShell>

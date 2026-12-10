@@ -1,0 +1,24 @@
+---
+import ThoughtsShell from "../components/ThoughtsShell.astro";
+import { thoughts } from "../lib/thoughts";
+const count = `${thoughts.length} ${thoughts.length === 1 ? "note" : "notes"}`;
+---
+<ThoughtsShell title="Thoughts | exoad" description="Short notes on what i believe and why.">
+    {thoughts.length === 0
+        ? <main id="main" class="th-empty"><p class="th-label">No thoughts</p></main>
+        : <>
+            <div class="th-meta">
+                <h1 class="th-title">Thoughts</h1>
+                <span class="th-count">{count}</span>
+            </div>
+            <main id="main" class="th-grid">
+                {thoughts.map((t, i) => (
+                    <a class="th-tile" href={`/thoughts/${t.slug}`} style={`--i:${i}`}>
+                        <span class="th-date">{t.meta.date}</span>
+                        <span class="th-name">{t.meta.title}</span>
+                        {t.meta.summary && <span class="th-pre">{t.meta.summary}</span>}
+                    </a>
+                ))}
+            </main>
+        </>}
+</ThoughtsShell>

@@ -3,6 +3,7 @@ import { getImage } from "astro:assets";
 import Base from "../layouts/Base.astro";
 import { alsoProjects, jackboxPhotos, projects, strings } from "../data/shared";
 import { galleryPhotos } from "../data/gallery";
+import { thoughts } from "../lib/thoughts";
 // Bricolage Grotesque 800, cut down to the letters of "Jiaming Meng" and
 // "exoad" (about 2 KB). Regenerate if either changes:
 // fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@96,800&text=<letters>
@@ -106,7 +107,10 @@ const jackbox = await Promise.all(
         <h1>{strings.name}</h1>
         <p class="handle">exoad</p>
     </div>
-    <nav class="r" style="--d:2" aria-label="site"><a href="/photos">photos <i aria-hidden="true">→</i></a></nav>
+    <nav class="r" style="--d:2" aria-label="site">
+        {thoughts.length > 0 && <a href="/thoughts">thoughts <i aria-hidden="true">→</i></a>}
+        <a href="/photos">photos <i aria-hidden="true">→</i></a>
+    </nav>
 </header>
 
 <!-- Each frame opens its own photograph. Its few-byte blur paints at once and
@@ -303,7 +307,7 @@ h1 {
     letter-spacing: -0.02em;
     line-height: 1;
 }
-nav { margin-left: auto; }
+nav { margin-left: auto; display: flex; gap: 1.25em; }
 nav a {
     display: inline-block;
     min-height: 24px;

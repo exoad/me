@@ -10,6 +10,7 @@
     "ci": "npm ci --legacy-peer-deps",
     "lint": "eslint .",
     "photos": "node scripts/process-photos.mjs",
+    "thoughts": "node scripts/pull-thoughts.mjs",
     "preview": "astro preview",
     "serve": "astro preview --host",
     "icons": "node scripts/icons.mjs",
