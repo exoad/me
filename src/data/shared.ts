@@ -3,8 +3,8 @@ import type { TProject, TTechnology } from "../types.d.ts";
 /** Ming: Jiaming's agent. It keeps its own address and its own mailbox. */
 export const ming = {
     name: "Ming",
-    site: "https://daoxe.github.io/",
-    siteLabel: "daoxe.github.io",
+    site: "https://daoxe.exoad.net/",
+    siteLabel: "daoxe.exoad.net",
     email: "ming@exoad.net",
 };
 
@@ -20,10 +20,10 @@ const gh = (repo: string) => `https://github.com/exoad/${repo}`;
  */
 export const projects: TProject[] = [
     {
-        // Not public yet: named, nothing more.
         title: "bibo",
         period: "now",
         description: "being built.",
+        link: "https://bibo.exoad.net/",
         technologies: [],
         featured: true,
         state: "active",
