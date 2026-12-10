@@ -16,6 +16,10 @@ export interface TProject {
     years: string;
     /** Which timeline group the page files it under; defaults to the start year. */
     period?: string;
+    /** Gives the entry its own look on the home page. */
+    spotlight?: "bibo" | "ming";
+    /** A short note set after the description, for a spotlighted entry. */
+    badge?: string;
     featured: boolean;
     technologies: TTechnology[];
     state: TProjectState;

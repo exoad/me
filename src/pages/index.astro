@@ -152,7 +152,7 @@ const jackbox = await Promise.all(
                 <span class="when">{g.label}</span>
                 <ul class="projects">
             {g.items.map((p) => (
-                <li>
+                <li class={p.spotlight ? `hl hl-${p.spotlight}` : undefined}>
                     <span class="names">
                         {p.title === "jackbox"
                             ? <button type="button" class="name pop" popovertarget="jackbox">{p.title}</button>
@@ -163,7 +163,7 @@ const jackbox = await Promise.all(
                             ? <a href={p.pair.link} class="name ext" target="_blank" rel="noopener noreferrer">{p.pair.title}</a>
                             : <span class="name">{p.pair.title}</span>}</>}
                     </span>
-                    <span class="desc">{p.description}</span>
+                    <span class="desc">{p.description}{p.badge && <em class="badge">{p.badge}</em>}</span>
                 </li>
             ))}
                 </ul>
@@ -383,6 +383,63 @@ h2 {
     transition: transform 0.25s var(--ease), color 0.2s;
 }
 .pop:hover::after, .pop:focus-visible::after { transform: rotate(90deg); color: var(--fg); }
+
+/* Spotlight: bibo and ming are the two that matter, so they get a marker on the
+   timeline rule and a name of their own. Motion is decoration only. */
+.hl { position: relative; padding-block: 0.25em; }
+.hl .desc { color: #d6d6d6; }
+.hl::before {
+    content: "";
+    position: absolute;
+    left: calc(-1.1em - 5.5px);
+    top: 0.85em;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+/* bibo: a lidar sweep, because that is what it sees with. */
+.hl-bibo::before {
+    background: conic-gradient(from 0deg, transparent 0 250deg, rgb(130 255 175 / 0.95) 360deg);
+    box-shadow: 0 0 0 1px #3d6b4d, 0 0 10px rgb(130 255 175 / 0.35);
+    animation: sweep 3.2s linear infinite;
+}
+.hl-bibo .name { letter-spacing: 0.02em; text-shadow: 0 0 14px rgb(130 255 175 / 0.28); }
+/* ming: a slow shifting name and a breathing light. */
+.hl-ming::before {
+    background: #cdbfff;
+    box-shadow: 0 0 10px 2px rgb(170 150 255 / 0.55);
+    animation: breathe 4.5s ease-in-out infinite;
+}
+.hl-ming .name {
+    background: linear-gradient(90deg, #fff 0%, #c6b8ff 30%, #8fe6ff 55%, #fff 85%);
+    background-size: 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    animation: drift 9s linear infinite;
+}
+.hl-ming .ext::after { -webkit-text-fill-color: var(--dim); }
+.badge {
+    display: inline-block;
+    margin-left: 0.7em;
+    padding: 0.05em 0.55em;
+    border: 1px solid #3a3a3a;
+    border-radius: 99em;
+    font-style: normal;
+    font-size: 0.72em;
+    letter-spacing: 0.06em;
+    color: var(--dim);
+    white-space: nowrap;
+}
+.hl-bibo .badge { border-color: #3d6b4d; color: #a6f0c0; }
+.hl-ming .badge { border-color: #5a4d8a; color: #cbbfff; }
+@keyframes sweep { to { transform: rotate(360deg); } }
+@keyframes breathe { 50% { transform: scale(1.35); opacity: 0.65; } }
+@keyframes drift { to { background-position: -250% 0; } }
+@media (prefers-reduced-motion: reduce) {
+    .hl::before, .hl-ming .name { animation: none; }
+}
 
 .also { margin-top: 0.9em; display: flex; flex-wrap: wrap; gap: 0.2em 1em; color: var(--dim); }
 .also span { font-size: 0.75em; letter-spacing: 0.08em; align-self: center; margin-right: 0.15em; }
