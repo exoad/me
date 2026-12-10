@@ -384,25 +384,22 @@ h2 {
 }
 .pop:hover::after, .pop:focus-visible::after { transform: rotate(90deg); color: var(--fg); }
 
-/* Spotlight: bibo and ming are the two that matter. Same two tones as the
-   rest of the page, no colour: a square on the timeline rule, a name set
-   apart (bibo inverted, ming boxed), a description at full white. */
-.hl { position: relative; padding-block: 0.3em; }
+/* Spotlight: bibo and ming are the two that matter, said the way the rest of
+   the page speaks: a little more size, their line in full white where the
+   others are dim, and a small square set on the timeline rule. No boxes. */
+.hl { padding-block: 0.2em; position: relative; }
+.hl .name { font-size: 1.12em; }
 .hl .desc { color: var(--fg); }
 .hl::before {
     content: "";
     position: absolute;
-    left: calc(-1.1em - 4px);
+    left: calc(-1.1em - 3.5px);
     top: 0.95em;
-    width: 7px;
-    height: 7px;
+    width: 6px;
+    height: 6px;
     background: var(--fg);
 }
 .hl-ming::before { background: var(--bg); border: 1px solid var(--fg); }
-.hl .name { display: inline-block; padding: 0 0.35em; margin-left: -0.35em; }
-.hl-bibo .name { background: var(--fg); color: var(--bg); }
-.hl-bibo .ext::after, .hl-bibo .ext:hover::after, .hl-bibo .ext:focus-visible::after { color: var(--bg); }
-.hl-ming .name { outline: 1px solid var(--fg); outline-offset: -1px; }
 .badge { margin-left: 0.8em; white-space: nowrap; font-style: normal; color: var(--dim); }
 
 .also { margin-top: 0.9em; display: flex; flex-wrap: wrap; gap: 0.2em 1em; color: var(--dim); }
